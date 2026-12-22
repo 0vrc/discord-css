@@ -1,0 +1,70 @@
+/* macOS-style glass over the CozyPixels wallpaper. Tweak these first. */
+:root {
+  --mac-wallpaper: url("https://raw.githubusercontent.com/SleepyCatHey/CozyPixels/main/SleepyCat/Wallpapers/image%20145.png");
+  --mac-tint: 24 25 24;
+  --mac-dim: rgb(0 0 0 / .25);
+  --mac-accent: #4f7f1f; /* leaf green, dark enough for white text */
+  --mac-accent-hover: #426b1a;
+
+  /* Discord's own gradient-theme hooks, so popouts and settings stay opaque */
+  --background-gradient-app-frame: transparent !important;
+  --background-gradient-chat: rgb(var(--mac-tint) / .55) !important;
+  --background-gradient-high: rgb(var(--mac-tint) / .5) !important;
+  --background-gradient-highest: rgb(var(--mac-tint) / .92) !important;
+
+  --font-primary: "SF Pro Text", "SF Pro", "Inter", "gg sans", "Noto Sans", sans-serif !important;
+  --font-display: "SF Pro Display", "SF Pro", "Inter", "gg sans", "Noto Sans", sans-serif !important;
+  --brand-500: var(--mac-accent) !important;
+  --control-primary-background-default: var(--mac-accent) !important;
+  --control-primary-background-hover: var(--mac-accent-hover) !important;
+  --control-primary-background-active: var(--mac-accent-hover) !important;
+}
+:root.theme-light { --mac-tint: 246 246 244; --mac-dim: transparent; }
+
+/* Wallpaper */
+#app-mount [class*="bg_"] {
+  background: linear-gradient(var(--mac-dim), var(--mac-dim)), var(--mac-wallpaper) center / cover no-repeat !important;
+}
+
+/* Frosted title bar */
+[data-window-chrome="true"] {
+  background: rgb(var(--mac-tint) / .75) !important;
+  backdrop-filter: blur(30px) saturate(1.6);
+}
+
+/* Frosted sidebar; the chat column is tinted once, not once per nested panel */
+[class*="sidebar_"]:has(> [class*="sidebarList_"]) {
+  background: rgb(var(--mac-tint) / .5) !important;
+  backdrop-filter: blur(30px) saturate(1.6);
+}
+[class*="sidebar_"]::after { background: none !important; }
+[class*="guilds_"] { background: transparent !important; }
+[class*="chat_"] > * { --background-gradient-chat: transparent !important; }
+/* Friends page: Discord sets an opaque background-color here */
+[class*="container_"]:has(> [class*="tabBody_"]) { background: var(--background-gradient-chat) !important; }
+[class*="container_"]:has(> [class*="tabBody_"]) > * { --background-gradient-chat: transparent !important; }
+[class*="divider_"] > [class*="content_"]:not([class*="unreadPill_"]) { background: rgb(var(--mac-tint)) !important; }
+
+/* Rounded controls */
+[class*="panels_"] { border-radius: 14px !important; }
+[class*="channelTextArea_"], [class*="channelTextArea_"] > [class*="scrollableContainer_"] { border-radius: 16px !important; }
+
+/* Traffic lights, moved to the left. DOM order is minimise, maximise, close. */
+[class*="bar_"]:has(> [class*="trailing_"] > [class*="winButtons_"]) { padding-inline-start: 84px !important; }
+[class*="trailing_"]:has(> [class*="winButtons_"]) { position: static !important; }
+[class*="winButtons_"] {
+  position: absolute; left: 12px; top: 0; bottom: 0; z-index: 2;
+  gap: 0 !important;
+  -webkit-app-region: no-drag;
+}
+[class*="winButtons_"]::before { display: none !important; }
+[class*="winButton_"] {
+  --light: #28c840;
+  position: relative; width: 20px !important; order: 3;
+  background: radial-gradient(circle, var(--light) 5.5px, transparent 6px) !important;
+  color: rgb(0 0 0 / .65) !important;
+}
+[class*="winButton_"]:first-child { --light: #febc2e; order: 2; }
+[class*="winButtonClose_"] { --light: #ff5f57; order: 1; }
+[class*="winButton_"] svg { width: 8px; height: 8px; opacity: 0; }
+[class*="winButtons_"]:hover svg, [class*="winButton_"]:focus-visible svg { opacity: 1; }
